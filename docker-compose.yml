@@ -1,0 +1,44 @@
+# Arranca a plataforma completa:  docker compose up --build
+#   Frontend:  http://localhost:5173
+#   API docs:  http://localhost:8000/docs
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: cipri
+      POSTGRES_PASSWORD: cipri
+      POSTGRES_DB: cipri_guard
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cipri -d cipri_guard"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      CIPRI_DATABASE_URL: postgresql+psycopg://cipri:cipri@db:5432/cipri_guard
+      CIPRI_SECRET_KEY: ${CIPRI_SECRET_KEY:-dev-secret-key-change-me-0123456789abcdef}
+      CIPRI_CORS_ORIGINS: '["http://localhost:5173"]'
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    environment:
+      API_PROXY_TARGET: http://backend:8000
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:

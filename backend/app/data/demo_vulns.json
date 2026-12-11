@@ -1,0 +1,57 @@
+{
+  "_aviso": "Dados de demonstração para apresentações e trabalho sem internet. Os CVE e as correções são reais, mas os valores EPSS são aproximados. Para dados reais usa CIPRI_VULN_SOURCE=live.",
+  "purls": {
+    "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1": ["CVE-2021-44228"],
+    "pkg:pypi/pyyaml@5.3": ["CVE-2020-14343"],
+    "pkg:npm/lodash@4.17.15": ["CVE-2021-23337"],
+    "pkg:pypi/django@3.2.0": ["CVE-2021-35042"],
+    "pkg:npm/express@4.17.1": ["CVE-2024-29041"]
+  },
+  "vulns": {
+    "CVE-2021-44228": {
+      "id": "CVE-2021-44228",
+      "summary": "Log4Shell: execução remota de código através de pesquisas JNDI em mensagens registadas pelo Apache Log4j 2.",
+      "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H"}],
+      "affected": [{"ranges": [{"type": "ECOSYSTEM", "events": [{"introduced": "2.0-beta9"}, {"fixed": "2.15.0"}]}]}],
+      "references": [{"url": "https://nvd.nist.gov/vuln/detail/CVE-2021-44228"}, {"url": "https://logging.apache.org/log4j/2.x/security.html"}]
+    },
+    "CVE-2020-14343": {
+      "id": "CVE-2020-14343",
+      "summary": "PyYAML: execução de código arbitrário ao processar ficheiros YAML não confiáveis com full_load.",
+      "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"}],
+      "affected": [{"ranges": [{"type": "ECOSYSTEM", "events": [{"introduced": "0"}, {"fixed": "5.4"}]}]}],
+      "references": [{"url": "https://nvd.nist.gov/vuln/detail/CVE-2020-14343"}]
+    },
+    "CVE-2021-23337": {
+      "id": "CVE-2021-23337",
+      "summary": "Lodash: injeção de comandos através da função template.",
+      "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H"}],
+      "affected": [{"ranges": [{"type": "SEMVER", "events": [{"introduced": "0"}, {"fixed": "4.17.21"}]}]}],
+      "references": [{"url": "https://nvd.nist.gov/vuln/detail/CVE-2021-23337"}]
+    },
+    "CVE-2021-35042": {
+      "id": "CVE-2021-35042",
+      "summary": "Django: possível injeção de SQL em QuerySet.order_by() com dados não validados.",
+      "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"}],
+      "affected": [{"ranges": [{"type": "ECOSYSTEM", "events": [{"introduced": "3.2"}, {"fixed": "3.2.5"}]}]}],
+      "references": [{"url": "https://nvd.nist.gov/vuln/detail/CVE-2021-35042"}]
+    },
+    "CVE-2024-29041": {
+      "id": "CVE-2024-29041",
+      "summary": "Express: redirecionamento aberto com URLs mal formados.",
+      "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"}],
+      "affected": [{"ranges": [{"type": "SEMVER", "events": [{"introduced": "0"}, {"fixed": "4.19.2"}]}]}],
+      "references": [{"url": "https://nvd.nist.gov/vuln/detail/CVE-2024-29041"}]
+    }
+  },
+  "epss": {
+    "CVE-2021-44228": [0.94, 0.999],
+    "CVE-2020-14343": [0.02, 0.85],
+    "CVE-2021-23337": [0.01, 0.80],
+    "CVE-2021-35042": [0.05, 0.92],
+    "CVE-2024-29041": [0.003, 0.60]
+  },
+  "kev": {
+    "CVE-2021-44228": "2021-12-10"
+  }
+}
